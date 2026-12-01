@@ -211,13 +211,6 @@ h1 {
   font-size: 1.1rem;
 }
 
-.footer-brand img {
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0.15rem;
-  border-radius: 0.65rem;
-}
-
 .footer-tagline {
   max-width: 22rem;
   margin: 0.8rem 0 0;
