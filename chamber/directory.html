@@ -5,11 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Discover local businesses and organizations serving Freetown, Sierra Leone, through the Freetown Chamber of Commerce directory.">
     <meta name="author" content="Nullie James">
+    <meta property="og:image" content="https://nulliejames.github.io/wdd231/chamber/images/sierralogistics.webp">
     <meta property="og:title" content="Member Directory | Freetown Chamber of Commerce">
     <meta property="og:description" content="Meet the local businesses and organizations that make Freetown, Sierra Leone, a vibrant place to live and work.">
     <meta property="og:url" content="https://nulliejames.github.io/wdd231/chamber/directory.html">
     <meta property="og:type" content="website">
     <title>Member Directory | Freetown Chamber of Commerce</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -22,7 +24,7 @@
   <body>
     <header class="site-header">
       <a class="brand" href="index.html" aria-label="Freetown Chamber of Commerce home">
-        <img src="images/sierralogistics.jpg" alt="" width="52" height="52">
+        <img src="images/sierralogistics.webp" alt="" width="52" height="52">
         <span>Freetown <strong>Chamber of Commerce</strong></span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
@@ -37,10 +39,11 @@
       <section class="page-intro" aria-labelledby="page-title">
         <p class="eyebrow">Local business. Shared success.</p>
         <h1 id="page-title">Member Directory</h1>
+        <h2 id="directory-heading">Freetown's business network</h2>
         <p>Get to know the businesses and organizations building a stronger Freetown.</p>
       </section>
 
-      <section class="directory" aria-label="Chamber member directory">
+      <section class="directory" aria-labelledby="directory-heading">
         <div class="directory-toolbar">
           <p class="directory-count" id="directory-count" aria-live="polite">Loading chamber members...</p>
           <div class="view-controls" role="group" aria-label="Choose directory layout">
@@ -53,6 +56,11 @@
           </div>
         </div>
         <div class="member-grid" id="member-list" aria-live="polite" aria-busy="true"></div>
+      </section>
+
+      <section class="directory-help" aria-labelledby="directory-help-title">
+        <h2 id="directory-help-title">Choose a directory view</h2>
+        <p>Use the grid to browse member details and artwork, or switch to list view for a compact scan of the directory.</p>
       </section>
     </main>
 
