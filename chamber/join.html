@@ -50,10 +50,12 @@
           <h2>Membership application</h2>
 
           <label for="first-name">First Name</label>
-          <input id="first-name" name="firstName" type="text" autocomplete="given-name" required>
+          <input id="first-name" name="firstName" type="text" autocomplete="given-name"
+                 title="Enter your first name" required>
 
           <label for="last-name">Last Name</label>
-          <input id="last-name" name="lastName" type="text" autocomplete="family-name" required>
+          <input id="last-name" name="lastName" type="text" autocomplete="family-name"
+                 title="Enter your last name" required>
 
           <label for="organization-title">Organization Title</label>
           <input id="organization-title" name="organizationTitle" type="text" autocomplete="organization-title"
@@ -61,13 +63,15 @@
 
           <label for="email">Email Address</label>
           <input id="email" name="email" type="email" autocomplete="email"
-                 placeholder="name@example.com" required>
+                 placeholder="name@example.com" title="Enter a valid email address" required>
 
           <label for="phone">Mobile Phone</label>
-          <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+          <input id="phone" name="phone" type="tel" autocomplete="tel"
+                 title="Enter your mobile phone number" required>
 
           <label for="organization">Organization Name</label>
-          <input id="organization" name="organization" type="text" autocomplete="organization" required>
+          <input id="organization" name="organization" type="text" autocomplete="organization"
+                 title="Enter the organization name" required>
 
           <fieldset>
             <legend>Membership Level</legend>
@@ -78,7 +82,8 @@
           </fieldset>
 
           <label for="description">Organization Description</label>
-          <textarea id="description" name="description" rows="5"></textarea>
+          <textarea id="description" name="description" rows="5"
+                    title="Describe the organization and its services"></textarea>
 
           <input id="timestamp" name="timestamp" type="hidden">
 
@@ -87,29 +92,45 @@
 
         <aside class="membership-benefits" aria-label="Membership benefits">
           <h2>Membership benefits</h2>
-          <article class="member-card">
+          <article class="member-card membership-card">
             <img src="images/sierralogistics.webp" alt="Sierra Logistics warehouse" loading="lazy" width="640" height="360">
             <div class="member-details">
               <h3>Networking</h3>
               <p class="member-tagline">Connect with trusted businesses and build partnerships that create new opportunities.</p>
+              <button type="button" class="membership-details" data-level="np">View NP Membership</button>
             </div>
           </article>
-          <article class="member-card">
+          <article class="member-card membership-card">
             <img src="images/peninsularmedicalcenter.webp" alt="Peninsula Medical Center entrance" loading="lazy" width="640" height="360">
             <div class="member-details">
               <h3>Growth &amp; Visibility</h3>
               <p class="member-tagline">Increase your visibility and connect with a broader local audience through chamber activities.</p>
+              <button type="button" class="membership-details" data-level="bronze">View Bronze Membership</button>
             </div>
           </article>
-          <article class="member-card">
+          <article class="member-card membership-card">
             <img src="images/wera.webp" alt="WERA entrepreneurship initiative" loading="lazy" width="640" height="360">
             <div class="member-details">
               <h3>Support</h3>
               <p class="member-tagline">Access resources, mentorship, and community-led initiatives designed for local engagement.</p>
+              <button type="button" class="membership-details" data-level="silver">View Silver Membership</button>
+            </div>
+          </article>
+          <article class="member-card membership-card">
+            <div class="member-details">
+              <h3>Leadership</h3>
+              <p class="member-tagline">Maximize chamber support and recognition for your organization.</p>
+              <button type="button" class="membership-details" data-level="gold">View Gold Membership</button>
             </div>
           </article>
         </aside>
       </div>
+
+      <dialog id="membership-dialog" aria-labelledby="membership-dialog-title">
+        <h2 id="membership-dialog-title">Membership details</h2>
+        <p id="membership-dialog-description"></p>
+        <button id="close-membership-dialog" type="button">Close</button>
+      </dialog>
     </main>
 
     <footer class="site-footer">
