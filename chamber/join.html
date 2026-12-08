@@ -14,15 +14,20 @@
     <meta property="og:type" content="website">
     <title>Join | Freetown Chamber of Commerce</title>
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles/normalize.css">
     <link rel="stylesheet" href="styles/small.css">
     <link rel="stylesheet" href="styles/directory.css">
+    <link rel="stylesheet" href="styles/join.css">
     <link rel="stylesheet" href="styles/large.css">
+    <script src="scripts/join.js" defer></script>
   </head>
   <body>
     <header class="site-header">
       <a class="brand" href="directory.html" aria-label="Freetown Chamber of Commerce home">
-        <img src="images/sierralogistics.webp" alt="Freetown Chamber of Commerce logo" width="52" height="52">
+        <img src="images/sierralogistics.webp" alt="" width="52" height="52">
         <span>Freetown <strong>Chamber of Commerce</strong></span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
@@ -40,31 +45,71 @@
         <p>Join a network that supports entrepreneurship, collaboration, and lasting business success in Freetown.</p>
       </section>
 
-      <section class="directory" aria-label="Membership benefits">
-        <div class="member-grid">
+      <div class="join-layout">
+        <form class="join-form" method="get" action="thankyou.html">
+          <h2>Membership application</h2>
+
+          <label for="first-name">First Name</label>
+          <input id="first-name" name="firstName" type="text" autocomplete="given-name" required>
+
+          <label for="last-name">Last Name</label>
+          <input id="last-name" name="lastName" type="text" autocomplete="family-name" required>
+
+          <label for="organization-title">Organization Title</label>
+          <input id="organization-title" name="organizationTitle" type="text" autocomplete="organization-title"
+                 pattern="[A-Za-z\s\-]{7,}" title="Enter at least seven letters, spaces, or hyphens">
+
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" autocomplete="email"
+                 placeholder="name@example.com" required>
+
+          <label for="phone">Mobile Phone</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+
+          <label for="organization">Organization Name</label>
+          <input id="organization" name="organization" type="text" autocomplete="organization" required>
+
+          <fieldset>
+            <legend>Membership Level</legend>
+            <label><input type="radio" name="membershipLevel" value="NP Membership" required> NP Membership - Free</label>
+            <label><input type="radio" name="membershipLevel" value="Bronze Membership"> Bronze Membership</label>
+            <label><input type="radio" name="membershipLevel" value="Silver Membership"> Silver Membership</label>
+            <label><input type="radio" name="membershipLevel" value="Gold Membership"> Gold Membership</label>
+          </fieldset>
+
+          <label for="description">Organization Description</label>
+          <textarea id="description" name="description" rows="5"></textarea>
+
+          <input id="timestamp" name="timestamp" type="hidden">
+
+          <button type="submit">Submit Membership Application</button>
+        </form>
+
+        <aside class="membership-benefits" aria-label="Membership benefits">
+          <h2>Membership benefits</h2>
           <article class="member-card">
-            <img src="images/sierralogistics.webp" alt="Sierra Logistics warehouse" loading="lazy">
+            <img src="images/sierralogistics.webp" alt="Sierra Logistics warehouse" loading="lazy" width="640" height="360">
             <div class="member-details">
-              <h2>Networking</h2>
+              <h3>Networking</h3>
               <p class="member-tagline">Connect with trusted businesses and build partnerships that create new opportunities.</p>
             </div>
           </article>
           <article class="member-card">
-            <img src="images/peninsularmedicalcenter.webp" alt="Peninsula Medical Center entrance" loading="lazy">
+            <img src="images/peninsularmedicalcenter.webp" alt="Peninsula Medical Center entrance" loading="lazy" width="640" height="360">
             <div class="member-details">
-              <h2>Growth & Visibility</h2>
+              <h3>Growth &amp; Visibility</h3>
               <p class="member-tagline">Increase your visibility and connect with a broader local audience through chamber activities.</p>
             </div>
           </article>
           <article class="member-card">
-            <img src="images/wera.webp" alt="WERA entrepreneurship initiative" loading="lazy">
+            <img src="images/wera.webp" alt="WERA entrepreneurship initiative" loading="lazy" width="640" height="360">
             <div class="member-details">
-              <h2>Support</h2>
+              <h3>Support</h3>
               <p class="member-tagline">Access resources, mentorship, and community-led initiatives designed for local engagement.</p>
             </div>
           </article>
-        </div>
-      </section>
+        </aside>
+      </div>
     </main>
 
     <footer class="site-footer">
