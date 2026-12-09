@@ -140,45 +140,56 @@ async function fetchWeather(url) {
   return response.json();
 }
 
+function getWeatherDescription(code) {
+  const descriptions = {
+    0: "clear sky",
+    1: "mainly clear",
+    2: "partly cloudy",
+    3: "overcast",
+    45: "fog",
+    48: "rime fog",
+    51: "light drizzle",
+    53: "drizzle",
+    55: "heavy drizzle",
+    61: "light rain",
+    63: "rain",
+    65: "heavy rain",
+    71: "light snow",
+    73: "snow",
+    75: "heavy snow",
+    80: "light rain showers",
+    81: "rain showers",
+    82: "heavy rain showers",
+    95: "thunderstorm",
+    96: "thunderstorm with hail",
+    99: "thunderstorm with heavy hail"
+  };
+  return descriptions[code] ?? "mixed conditions";
+}
+
 function renderCurrentWeather(data) {
   const temperature = document.createElement("p");
   temperature.className = "weather-temperature";
-  temperature.append(document.createTextNode(String(Math.round(data.main.temp))));
+  temperature.append(document.createTextNode(String(Math.round(data.current.temperature_2m))));
   const unit = document.createElement("span");
   unit.textContent = "°C";
   temperature.append(unit);
 
   const description = document.createElement("p");
   description.className = "weather-description";
-  description.textContent = data.weather[0].description;
+  description.textContent = getWeatherDescription(data.current.weather_code);
   currentWeather.replaceChildren(temperature, description);
   currentWeather.setAttribute("aria-busy", "false");
 }
 
 function renderForecast(data) {
-  const today = new Date().toISOString().slice(0, 10);
-  const dailyTemperatures = new Map();
-
-  for (const forecast of data.list) {
-    const date = forecast.dt_txt.slice(0, 10);
-    if (date <= today) {
-      continue;
-    }
-
-    const day = dailyTemperatures.get(date) ?? {
-      temperatures: [],
-      description: forecast.weather[0].description
-    };
-    day.temperatures.push(forecast.main.temp);
-    dailyTemperatures.set(date, day);
-  }
-
-  const forecastDays = [...dailyTemperatures.entries()].slice(0, 3);
-  if (forecastDays.length < 3) {
+  const forecastDates = data.daily.time.slice(1, 4);
+  if (forecastDates.length < 3) {
     throw new Error("The weather service returned fewer than three forecast days.");
   }
 
-  const rows = forecastDays.map(([date, day]) => {
+  const rows = forecastDates.map((date, index) => {
+    const dailyIndex = index + 1;
     const row = document.createElement("div");
     row.className = "forecast-day";
 
@@ -191,10 +202,12 @@ function renderForecast(data) {
     }).format(new Date(`${date}T12:00:00Z`));
 
     const description = document.createElement("span");
-    description.textContent = day.description;
+    description.textContent = getWeatherDescription(data.daily.weather_code[dailyIndex]);
 
     const temperatures = document.createElement("strong");
-    temperatures.textContent = `${Math.round(Math.min(...day.temperatures))}° / ${Math.round(Math.max(...day.temperatures))}°C`;
+    const low = Math.round(data.daily.temperature_2m_min[dailyIndex]);
+    const high = Math.round(data.daily.temperature_2m_max[dailyIndex]);
+    temperatures.textContent = `${low}° / ${high}°C`;
 
     row.append(dateLabel, description, temperatures);
     return row;
@@ -205,24 +218,13 @@ function renderForecast(data) {
 }
 
 async function loadWeather() {
-  const apiKey = document.querySelector('meta[name="openweathermap-api-key"]').content.trim();
-  if (!apiKey || apiKey === "YOUR_OPENWEATHERMAP_API_KEY") {
-    displayWeatherError("Add your OpenWeatherMap API key to this page to load live conditions.");
-    console.warn("Freetown weather is not configured: add an OpenWeatherMap API key to the page metadata.");
-    return;
-  }
-
-  const location = "lat=8.4657&lon=-13.2317&units=metric";
-  const baseUrl = "https://api.openweathermap.org/data/2.5";
+  const location = "latitude=8.4657&longitude=-13.2317&timezone=auto";
+  const weatherUrl = `https://api.open-meteo.com/v1/forecast?${location}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=4`;
 
   try {
-    const [current, forecast] = await Promise.all([
-      fetchWeather(`${baseUrl}/weather?${location}&appid=${encodeURIComponent(apiKey)}`),
-      fetchWeather(`${baseUrl}/forecast?${location}&appid=${encodeURIComponent(apiKey)}`)
-    ]);
-
-    renderCurrentWeather(current);
-    renderForecast(forecast);
+    const weather = await fetchWeather(weatherUrl);
+    renderCurrentWeather(weather);
+    renderForecast(weather);
   } catch (error) {
     displayWeatherError("Live weather is temporarily unavailable.", error);
   }
