@@ -3,21 +3,30 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Explore Freetown Chamber of Commerce highlights, community opportunities, and member destination information.">
-    <title>Discover | Freetown Chamber of Commerce</title>
+    <meta name="description" content="Discover Freetown attractions, businesses, and community places featured by the Freetown Chamber of Commerce.">
+    <meta name="author" content="Nullie James">
+    <meta property="og:title" content="Discover Freetown | Freetown Chamber of Commerce">
+    <meta property="og:description" content="Explore eight places and organizations that help Freetown thrive.">
+    <meta property="og:url" content="https://nulliejames.github.io/wdd231/chamber/discover.html">
+    <meta property="og:type" content="website">
+    <title>Discover Freetown | Freetown Chamber of Commerce</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles/normalize.css">
     <link rel="stylesheet" href="styles/small.css">
-    <link rel="stylesheet" href="styles/directory.css">
+    <link rel="stylesheet" href="styles/discover.css">
     <link rel="stylesheet" href="styles/large.css">
+    <script type="module" src="scripts/discover.js"></script>
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="directory.html" aria-label="Freetown Chamber of Commerce home">
-        <img src="images/sierralogistics.jpg" alt="Freetown Chamber of Commerce logo" width="52" height="52">
+      <a class="brand" href="index.html" aria-label="Freetown Chamber of Commerce home">
+        <img src="images/sierralogistics.webp" alt="" width="52" height="52">
         <span>Freetown <strong>Chamber of Commerce</strong></span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="../index.html">Home</a>
+        <a href="index.html">Home</a>
         <a href="discover.html" aria-current="page">Discover</a>
         <a href="directory.html">Directory</a>
         <a href="join.html">Join</a>
@@ -31,37 +40,16 @@
         <p>Learn more about the people, businesses, and opportunities shaping a vibrant local economy.</p>
       </section>
 
-      <section class="directory" aria-label="Community highlights">
-        <div class="member-grid">
-          <article class="member-card">
-            <img src="images/atlanticviewhotel.jpg" alt="Atlantic View Hotel waterfront view" loading="lazy">
-            <div class="member-details">
-              <h2>Business Growth</h2>
-              <p class="member-tagline">Our members support trade, hospitality, technology, and agriculture across Freetown.</p>
-            </div>
-          </article>
-          <article class="member-card">
-            <img src="images/cottontreecafe.jpg" alt="Cotton Tree Cafe storefront" loading="lazy">
-            <div class="member-details">
-              <h2>Community Connections</h2>
-              <p class="member-tagline">Local partnerships make it easier to build lasting relationships between businesses and residents.</p>
-            </div>
-          </article>
-          <article class="member-card">
-            <img src="images/greenhillfarm.jpg" alt="Green Hill Farm produce fields" loading="lazy">
-            <div class="member-details">
-              <h2>Local Impact</h2>
-              <p class="member-tagline">Members contribute to stronger neighborhoods, market access, and sustainable development.</p>
-            </div>
-          </article>
-        </div>
+      <aside class="visit-message" id="visit-message" aria-live="polite"></aside>
+      <section class="discover" aria-label="Community places of interest">
+        <div class="discover-grid" id="discover-grid" aria-live="polite" aria-busy="true"></div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="footer-main">
         <div class="footer-contact">
-          <a class="footer-brand" href="directory.html">
+          <a class="footer-brand" href="index.html">
             <span>Freetown Chamber of Commerce</span>
           </a>
           <p class="footer-tagline">Connecting local businesses. Growing our community.</p>
@@ -77,7 +65,7 @@
         <div class="footer-details">
           <h2>Explore</h2>
           <nav class="footer-nav" aria-label="Footer navigation">
-            <a href="../index.html">Home</a>
+            <a href="index.html">Home</a>
             <a href="discover.html">Discover</a>
             <a href="directory.html">Directory</a>
             <a href="join.html">Join the chamber</a>
@@ -87,6 +75,7 @@
       <div class="footer-bottom">
         <p>&copy; <span id="current-year">2026</span> Freetown Chamber of Commerce. All rights reserved.</p>
         <p><strong>Nullie James</strong> <span aria-hidden="true">·</span> WDD 231</p>
+        <p>Last modified: <time id="last-modified" datetime="2026-12-07">2026-12-07</time></p>
       </div>
     </footer>
   </body>

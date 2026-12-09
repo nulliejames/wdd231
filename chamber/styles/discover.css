@@ -1,0 +1,137 @@
+.discover {
+  padding-bottom: 3rem;
+}
+
+.visit-message {
+  margin: 0 0 1.25rem;
+  padding: 0.85rem 1rem;
+  border-left: 0.35rem solid var(--gold);
+  border-radius: 0.35rem;
+  background: var(--white);
+  box-shadow: var(--shadow);
+  font-weight: 700;
+}
+
+.discover-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "area1"
+    "area2"
+    "area3"
+    "area4"
+    "area5"
+    "area6"
+    "area7"
+    "area8";
+  gap: 1rem;
+}
+
+.discover-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: var(--white);
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+.discover-card h2 {
+  margin: 0;
+  padding: 1.1rem 1.1rem 0.7rem;
+  font-size: 1.25rem;
+}
+
+.discover-card figure {
+  margin: 0;
+  background: #d9e8df;
+}
+
+.discover-card img {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  margin-inline: auto;
+  object-fit: cover;
+}
+
+.discover-card address,
+.discover-card p {
+  margin-inline: 1.1rem;
+}
+
+.discover-card address {
+  margin-top: 1rem;
+  color: var(--teal-dark);
+  font-size: 0.88rem;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.discover-card p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.discover-card button {
+  margin: 0 1.1rem 1.1rem;
+  min-height: 2.6rem;
+  padding: 0.55rem 0.9rem;
+  border: 0;
+  border-radius: 0.3rem;
+  background: var(--teal-dark);
+  color: var(--white);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.area-1 { grid-area: area1; }
+.area-2 { grid-area: area2; }
+.area-3 { grid-area: area3; }
+.area-4 { grid-area: area4; }
+.area-5 { grid-area: area5; }
+.area-6 { grid-area: area6; }
+.area-7 { grid-area: area7; }
+.area-8 { grid-area: area8; }
+
+@media (min-width: 40.0625rem) {
+  .discover-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "area1 area2"
+      "area3 area4"
+      "area5 area6"
+      "area7 area8";
+    gap: 1.25rem;
+  }
+
+  .discover-card img {
+    transition: filter 180ms ease, opacity 180ms ease, transform 180ms ease;
+  }
+
+  .discover-card figure:hover img {
+    filter: contrast(1.08) saturate(1.12);
+    transform: scale(1.025);
+  }
+}
+
+@media (min-width: 64.0625rem) {
+  .discover-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas:
+      "area1 area1 area2 area3"
+      "area4 area5 area5 area6"
+      "area7 area7 area8 area8";
+  }
+
+  .discover-card {
+    transition: box-shadow 180ms ease, transform 180ms ease;
+  }
+
+  .discover-card:hover {
+    box-shadow: 0 0.8rem 1.8rem #173b3b29;
+  }
+}
