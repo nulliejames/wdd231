@@ -259,7 +259,8 @@
 }
 
 .spotlight-card > img {
-  height: 11rem;
+  aspect-ratio: 16 / 9;
+  height: auto;
   background: #d9e8df;
 }
 
