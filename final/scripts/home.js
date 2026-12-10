@@ -13,7 +13,7 @@ async function loadFeaturedServices() {
     const featuredImages = {
       1: "images/commercialcleaning.png",
       7: "images/electricalmaintenance.webp",
-      13: "images/eliana-logistics.webp"
+      13: "images/eliana-logistics-1200x630.webp"
     };
 
     featuredContainer.innerHTML = featured.map((service) => `
