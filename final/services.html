@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse Eliana’s cleaning, supply, maintenance, logistics, import, and project services across Sierra Leone.">
+  <meta name="author" content="Nullie James">
+  <meta property="og:title" content="Services | Eliana’s Integrated Services">
+  <meta property="og:description" content="Explore 15 integrated service options and save preferred services locally.">
+  <meta property="og:image" content="https://nulliejames.github.io/wdd231/final/images/eliana-logistics.webp">
+  <meta property="og:url" content="https://nulliejames.github.io/wdd231/final/services.html">
+  <meta property="og:type" content="website">
+  <title>Eliana’s Integrated Services | Services</title>
+  <link rel="icon" href="images/travellogo.png" type="image/png">
+  <link rel="stylesheet" href="styles/base.css">
+  <script type="module" src="scripts/services.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Eliana’s Integrated Services home">
+      <img src="images/travellogo.png" alt="Eliana’s Integrated Services" width="185" height="185">
+      <span><strong>Eliana’s</strong><small>Integrated Services</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <ul><li><a href="index.html">Home</a></li><li><a class="active" href="services.html" aria-current="page">Services</a></li><li><a href="about.html">About</a></li></ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <header class="page-header">
+      <p class="eyebrow">Service directory</p>
+      <h1>Find the right support for your organization</h1>
+      <p>Filter by category or save services to a local shortlist for your next quotation request.</p>
+      <img class="page-photo" src="images/eliana-logistics.webp" alt="Shipping containers and a logistics crane" width="1200" height="814" loading="lazy">
+    </header>
+
+    <section class="directory-controls" aria-label="Service controls">
+      <label for="category-filter">Filter by category</label>
+      <select id="category-filter">
+        <option value="all">All categories</option>
+        <option value="Cleaning">Cleaning</option>
+        <option value="Supply">Supply</option>
+        <option value="Maintenance">Maintenance</option>
+        <option value="Logistics">Logistics</option>
+        <option value="Specialist">Specialist</option>
+      </select>
+      <button id="show-saved" class="text-button" type="button" aria-pressed="false">Show saved <span id="saved-count">(0)</span></button>
+    </section>
+
+    <p id="service-status" class="status" role="status"></p>
+    <div id="service-grid" class="card-grid" aria-live="polite"></div>
+
+    <dialog id="service-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-header">
+        <p class="eyebrow">Service details</p>
+        <button id="dialog-close" type="button" aria-label="Close dialog">×</button>
+      </div>
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-content"></div>
+      <a id="dialog-quote" class="button" href="about.html#quotation">Request this service</a>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div><a class="footer-brand" href="index.html">Eliana’s Integrated Services Limited</a><p>Reliable, coordinated support across Sierra Leone.</p></div>
+    <nav aria-label="Footer links"><a href="attributions.html">Attributions</a><a href="https://www.loom.com/share/b17e39b3257d4ae693e9eedf610629a2" target="_blank" rel="noopener">Video demonstration</a></nav>
+    <p class="footer-meta">&copy; <span id="current-year"></span> Nullie James • Sierra Leone</p>
+  </footer>
+</body>
+</html>

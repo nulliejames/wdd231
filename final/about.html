@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn about Eliana’s Integrated Services Limited and request a quotation for organizational support in Sierra Leone.">
+  <meta name="author" content="Nullie James">
+  <meta property="og:title" content="About Eliana’s | Request a Quotation">
+  <meta property="og:description" content="Meet Eliana’s and describe the support needs of your organization.">
+  <meta property="og:image" content="https://nulliejames.github.io/wdd231/final/images/eliana-team.webp">
+  <meta property="og:url" content="https://nulliejames.github.io/wdd231/final/about.html">
+  <meta property="og:type" content="website">
+  <title>Eliana’s Integrated Services | About &amp; Contact</title>
+  <link rel="icon" href="images/travellogo.png" type="image/png">
+  <link rel="stylesheet" href="styles/base.css">
+  <script type="module" src="scripts/about.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Eliana’s Integrated Services home">
+      <img src="images/travellogo.png" alt="Eliana’s Integrated Services" width="185" height="185">
+      <span><strong>Eliana’s</strong><small>Integrated Services</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <ul><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a class="active" href="about.html" aria-current="page">About</a></li></ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <header class="page-header about-header">
+      <p class="eyebrow">About Eliana’s</p>
+      <h1>One dependable partner for everyday operational needs</h1>
+      <p>We serve organizations that value clear communication, safe work, and consistent results.</p>
+      <img class="page-photo" src="images/eliana-team.webp" alt="Professional team member standing outdoors" width="900" height="471" loading="lazy">
+    </header>
+
+    <section class="about-grid" aria-label="Company information">
+      <article>
+        <h2>Our purpose</h2>
+        <p>Eliana’s Integrated Services Limited helps schools, businesses, mining organizations, and communities solve practical support needs through coordinated service delivery.</p>
+      </article>
+      <article>
+        <h2>How we work</h2>
+        <p>We clarify the requirement, agree a scope and schedule, assign suitable support, and maintain communication from quotation to completion.</p>
+      </article>
+      <aside class="contact-card">
+        <h2>Local office</h2>
+        <p>Freetown, Sierra Leone</p>
+        <p>Monday–Friday, 8:00 a.m.–5:00 p.m.</p>
+      </aside>
+    </section>
+
+    <section id="quotation" class="form-section" aria-labelledby="quote-heading">
+      <div>
+        <p class="eyebrow">Quotation request</p>
+        <h2 id="quote-heading">Tell us what you need</h2>
+        <p>Complete the form and we will prepare a request summary for our team.</p>
+      </div>
+      <form method="get" action="thankyou.html">
+        <label for="name">Full name <span aria-hidden="true">*</span></label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
+
+        <label for="email">Email address <span aria-hidden="true">*</span></label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+
+        <label for="organization">Organization <span aria-hidden="true">*</span></label>
+        <input id="organization" name="organization" type="text" autocomplete="organization" required>
+
+        <label for="organization-type">Organization type</label>
+        <select id="organization-type" name="organization-type">
+          <option value="School">School</option>
+          <option value="Business">Business</option>
+          <option value="Mining organization">Mining organization</option>
+          <option value="Community">Community</option>
+          <option value="Government">Government</option>
+        </select>
+
+        <label for="service">Service needed</label>
+        <select id="service" name="service">
+          <option value="Commercial cleaning">Commercial cleaning</option>
+          <option value="School Stationery">School Stationery</option>
+          <option value="Building Repairs">Building Repairs</option>
+          <option value="Inventory Receiving">Inventory Receiving</option>
+          <option value="General enquiry">General enquiry</option>
+        </select>
+
+        <label for="message">Project details <span aria-hidden="true">*</span></label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+
+        <button class="button" type="submit">Submit quotation request</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><a class="footer-brand" href="index.html">Eliana’s Integrated Services Limited</a><p>Professional support for schools, businesses, mining organizations, and communities.</p></div>
+    <nav aria-label="Footer links"><a href="attributions.html">Attributions</a><a href="https://www.loom.com/share/b17e39b3257d4ae693e9eedf610629a2" target="_blank" rel="noopener">Video demonstration</a></nav>
+    <p class="footer-meta">&copy; <span id="current-year"></span> Nullie James • Sierra Leone</p>
+  </footer>
+</body>
+</html>
