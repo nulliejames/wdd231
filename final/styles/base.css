@@ -8,7 +8,7 @@ body {
 }
 
 img { max-width: 100%; display: block; }
-a { color: inherit; }
+a { color: #142d3c; }
 button, input, select, textarea { font: inherit; }
 
 .skip-link {
